@@ -1,0 +1,26 @@
+<mvc:View controllerName="customui5app.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page2" title="Chapters">
+
+    <content>
+    
+<Table items="{path:'chapters'}">
+
+<columns>
+<Column ><Text text="Title"></Text></Column>
+<Column ><Text text="Pages"></Text></Column>
+<Column ><Text text="ID"></Text></Column>
+</columns>
+<ColumnListItem >
+<cells>
+<Text text="{title}"></Text>
+<Text text="{pages}"></Text>
+<Text text="{ID}"></Text>
+</cells>
+</ColumnListItem>
+</Table>
+
+    </content>
+    </Page>
+</mvc:View>

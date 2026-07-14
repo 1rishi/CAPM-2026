@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller"],e=>{"use strict";return e.extend("customui5app.controller.View2",{onInit(){this.getOwnerComponent().getRouter().getRoute("RouteView2").attachPatternMatched(this._onObjectMatched,this)},_onObjectMatched:function(e){var t=e.getParameter("arguments").ID;var a=`/BooksSet(ID=${t})`;this.getView().bindElement({path:a,parameter:{$expand:"chapters"}})}})});
+//# sourceMappingURL=View2.controller.js.map

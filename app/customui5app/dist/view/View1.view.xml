@@ -1,0 +1,53 @@
+<mvc:View controllerName="customui5app.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+    <content>
+<Button text="Create New Record" press="_onCreateNewRecord"></Button>
+<Button text="Update Existing Record" press="_onUpdateExistingRecord"></Button>
+<Button text="Delete Existing Record" press="_onDeleteExistingRecord"></Button>
+
+    <Table id="tableId" items="{oModel>/BooksSet}" mode="SingleSelectLeft" selectionChange="_showChapters" >
+    <columns>
+    <Column > <Text text="Title"></Text></Column>
+    <Column > <Text text="Author"></Text></Column>
+    <Column > <Text text="Price"></Text></Column>
+    <Column ><Text text="Discount"></Text></Column>
+    <Column > <Text text="Published Date"></Text></Column>
+    <Column > <Text text="Gender"></Text></Column>
+    <Column > <Text text="Age Group"></Text></Column>
+
+    </columns>
+    <ColumnListItem type="Navigation" press="_onItemPress">
+    <cells>
+    <Text text="{oModel>title}"></Text>
+    <Text text="{oModel>author}"></Text>
+    <Text text="{oModel>price}"></Text>
+    <ObjectStatus icon="sap-icon://information" text="{= ${oModel>price} > 200 ? '10%' : '20%'}" state="{= ${oModel>price} > 200 ? 'Warning' : 'Information'}"></ObjectStatus>
+    <Text text="{oModel>publishedDate}"></Text>
+    <Text text="{oModel>gender}"></Text>
+    <Text text="{oModel>ageGroup}"></Text>
+    </cells>
+    </ColumnListItem>
+    </Table>
+
+<!-- <Table items="{chaptersModel>/}">
+
+<columns>
+<Column ><Text text="Title"></Text></Column>
+<Column ><Text text="Pages"></Text></Column>
+<Column ><Text text="ID"></Text></Column>
+</columns>
+<ColumnListItem type="Navigation" press="_onItemPress">
+<cells>
+<Text text="{chaptersModel>title}"></Text>
+<Text text="{chaptersModel>pages}"></Text>
+<Text text="{chaptersModel>ID}"></Text>
+</cells>
+</ColumnListItem>
+</Table> -->
+
+    </content>
+    </Page>
+</mvc:View>
